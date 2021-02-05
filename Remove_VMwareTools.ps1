@@ -21,7 +21,8 @@ $reg_targets = @(
     "Registry::HKEY_CLASSES_ROOT\Installer\Features\",
     "Registry::HKEY_CLASSES_ROOT\Installer\Features\",
     "HKLM:\SOFTWARE\Classes\Installer\Features\",
-    "HKLM:\SOFTWARE\Classes\Installer\Products\", "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Installer\UserData\S-1-5-18\Products\"
+    "HKLM:\SOFTWARE\Classes\Installer\Products\",
+    "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Installer\UserData\S-1-5-18\Products\"
 )
 
 # Create an empty array to hold all the uninstallation targets and compose the entries into the target array
@@ -63,7 +64,7 @@ If ($user_confirmed -eq "y") {
     }
     $services | Stop-Service -Confirm:$false
     $services | Remove-Service -Confirm:$false
-    Write-Host "Complete. Reboot to complete removal."
+    Write-Host "Done. Reboot to complete removal."
 }
 Else {
     Write-Host "Failed to get user confirmation"

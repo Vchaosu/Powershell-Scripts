@@ -58,7 +58,7 @@ $services = Get-Service -DisplayName "VMware*"
 Write-Host "The following registry keys, filesystem folders, and services will be deleted:"
 $targets
 $services
-$user_confirmed = Read-Host "Continue (y/n): "
+$user_confirmed = Read-Host "Continue (y/n)"
 If ($user_confirmed -eq "y") {
 
     # Stop all running VMware Services

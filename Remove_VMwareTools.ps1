@@ -25,6 +25,8 @@ $reg_targets = @(
     "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Installer\UserData\S-1-5-18\Products\"
 )
 
+$VMware_Tools_Directory = "C:\Program Files\VMware"
+
 # Create an empty array to hold all the uninstallation targets and compose the entries into the target array
 $targets = @()
 
@@ -45,10 +47,14 @@ If ([Environment]::OSVersion.Version.Major -lt 10) {
 }
 
 # Add the VMware, Inc regkey
-$targets += "HKLM:\SOFTWARE\VMware, Inc"
+If (Test-Path "HKLM:\SOFTWARE\VMware, Inc.") {
+    $targets += "HKLM:\SOFTWARE\VMware, Inc."
+}
 
 # Add the VMware Tools directory
-$targets += "C:\Program Files\VMware"
+If(Test-Path $VMware_Tools_Directory) {
+    $targets += $VMware_Tools_Directory
+}
 
 # Create a list of services to stop and remove
 $services = Get-Service -DisplayName "VMware*"
@@ -56,10 +62,14 @@ $services = Get-Service -DisplayName "VMware*"
 # Warn the user about what is about to happen
 # Takes only y for an answer, bails otherwise.
 Write-Host "The following registry keys, filesystem folders, and services will be deleted:"
-$targets
-$services
-$user_confirmed = Read-Host "Continue (y/n)"
-If ($user_confirmed -eq "y") {
+If (!$targets -and !$services ) {
+    Write-Host "Nothing to do!"
+}
+Else {
+    $targets
+    $services
+    $user_confirmed = Read-Host "Continue (y/n)"
+    If ($user_confirmed -eq "y") {
 
     # Stop all running VMware Services
     $services | Stop-Service -Confirm:$false
@@ -70,7 +80,7 @@ If ($user_confirmed -eq "y") {
     }
     Else {
         foreach ($s in $services) {
-            Write-Host "sc.exe delete $($s.Name)"
+            sc.exe DELETE $($s.Name)
         }
     }
 
@@ -81,7 +91,8 @@ If ($user_confirmed -eq "y") {
         }
     }
     Write-Host "Done. Reboot to complete removal."
-}
-Else {
-    Write-Host "Failed to get user confirmation"
+    }
+    Else {
+        Write-Host "Failed to get user confirmation"
+    }
 }

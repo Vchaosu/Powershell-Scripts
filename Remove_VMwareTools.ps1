@@ -58,6 +58,7 @@ If(Test-Path $VMware_Tools_Directory) {
 
 # Create a list of services to stop and remove
 $services = Get-Service -DisplayName "VMware*"
+$services += Get-Service -DisplayName "GISvc"
 
 # Warn the user about what is about to happen
 # Takes only y for an answer, bails otherwise.

@@ -26,6 +26,7 @@ $reg_targets = @(
 )
 
 $VMware_Tools_Directory = "C:\Program Files\VMware"
+$VMware_Common_Directory = "C:\Program Files\Common Files\VMware"
 
 # Create an empty array to hold all the uninstallation targets and compose the entries into the target array
 $targets = @()
@@ -54,6 +55,12 @@ If (Test-Path "HKLM:\SOFTWARE\VMware, Inc.") {
 # Add the VMware Tools directory
 If(Test-Path $VMware_Tools_Directory) {
     $targets += $VMware_Tools_Directory
+}
+
+# Thanks to @Gadgetgeek2000 for pointing out that the script leaves some 500mb of extra artifacts on disk.
+# This blob removes those.
+If(Test-Path $VMware_Common_Directory) {
+    $targets += $VMware_Common_Directory
 }
 
 # Create a list of services to stop and remove
